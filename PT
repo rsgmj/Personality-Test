@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Personality Test</title>
+  <style>
+    body { font-family: Arial; padding: 20px; max-width: 600px; margin: auto; }
+    .question { margin-bottom: 20px; }
+    button { padding: 10px; margin: 5px; }
+  </style>
+</head>
+<body>
+
+<h2>Introvert–Extrovert Test</h2>
+<div id="quiz"></div>
+<button onclick="submitTest()">Submit</button>
+
+<h3 id="result"></h3>
+
+<script>
+const questions = [
+  {q:"I feel energized after spending time with groups", r:false},
+  {q:"Social interaction drains me", r:true},
+  {q:"I seek social gatherings", r:false},
+  {q:"I prefer deep conversations", r:true},
+  {q:"Silence refreshes me", r:true},
+  {q:"I think before speaking", r:false},
+  {q:"I speak to process thoughts", r:false},
+  {q:"I prefer writing", r:true},
+  {q:"I enjoy attention", r:false},
+  {q:"I reflect deeply", r:true},
+  {q:"I enjoy new experiences", r:false},
+  {q:"I prefer familiarity", r:true},
+  {q:"I take initiative socially", r:false},
+  {q:"I avoid loud places", r:true},
+  {q:"I like high-energy environments", r:false},
+  {q:"I talk easily to strangers", r:false},
+  {q:"I need alone time", r:true},
+  {q:"I adapt socially", r:false},
+  {q:"I enjoy being alone", r:true},
+  {q:"I like being around people", r:false}
+];
+
+const quizDiv = document.getElementById("quiz");
+
+questions.forEach((item, i) => {
+  let html = `<div class="question"><p>${i+1}. ${item.q}</p>`;
+  for(let j=1;j<=5;j++){
+    html += `<label><input type="radio" name="q${i}" value="${j}">${j}</label> `;
+  }
+  html += "</div>";
+  quizDiv.innerHTML += html;
+});
+
+function submitTest(){
+  let total = 0;
+
+  for(let i=0;i<questions.length;i++){
+    let val = document.querySelector(`input[name="q${i}"]:checked`);
+    if(!val){ alert("Please answer all questions"); return; }
+
+    let score = parseInt(val.value);
+    if(questions[i].r) score = 6 - score;
+
+    total += score;
+  }
+
+  let resultText = "";
+
+  if(total <= 49){
+    resultText = "Introvert: You recharge in solitude and prefer calm environments.";
+  } else if(total <= 74){
+    resultText = "Ambivert: You balance social and alone time.";
+  } else {
+    resultText = "Extrovert: You gain energy from social interaction.";
+  }
+
+  document.getElementById("result").innerText = resultText;
+}
+</script>
+
+</body>
+</html>
